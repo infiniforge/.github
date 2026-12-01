@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "organization": "infiniforge",
-  "audited_on": "2026-11-19",
+  "audited_on": "2026-12-01",
   "manifest_repository": "https://github.com/infiniforge/.github",
   "components": [
     {
@@ -618,6 +618,94 @@
       "api_docs": [
         "docs/API.md",
         "docs/THIRD_PARTY.md"
+      ],
+      "protocols": [],
+      "build_status": "standalone-library"
+    },
+    {
+      "id": "libinfinibrain",
+      "kind": "library",
+      "status": "planned",
+      "repository": "https://github.com/infiniforge/libinfinibrain",
+      "purpose": "Reusable AI integration for InfiniForge applications.",
+      "responsibilities": "Provider-neutral AI requests, responses, capability reporting, cancellation, and adapters for explicitly configured AI backends. Speech recognition and speech synthesis belong in libinfinigab; application UI and workflows stay in the host app. Documentation scaffold only; no source modules or build yet.",
+      "released_version": null,
+      "declared_version": null,
+      "declared_version_source": null,
+      "dependency_source": null,
+      "dependencies": [],
+      "integrations": [],
+      "api_docs": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/framework.md"
+      ],
+      "protocols": [],
+      "build_status": "planned"
+    },
+    {
+      "id": "libinfinigab",
+      "kind": "library",
+      "status": "planned",
+      "repository": "https://github.com/infiniforge/libinfinigab",
+      "purpose": "Reusable speech-to-text and text-to-speech integration for InfiniForge applications.",
+      "responsibilities": "Speech recognition/transcription and speech synthesis contracts, engine adapters, capability reporting, cancellation, and audio handoff. General AI provider integration belongs in libinfinibrain; app permissions, controls, and user-facing speech workflows stay in the host app. Documentation scaffold only; no source modules or build yet.",
+      "released_version": null,
+      "declared_version": null,
+      "declared_version_source": null,
+      "dependency_source": null,
+      "dependencies": [],
+      "integrations": [],
+      "api_docs": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/framework.md"
+      ],
+      "protocols": [],
+      "build_status": "planned"
+    },
+    {
+      "id": "infiniskin",
+      "kind": "application",
+      "status": "planned",
+      "repository": "https://github.com/infiniforge/infiniskin",
+      "purpose": "Planned Android application for creating, editing, and previewing InfiniForge themes.",
+      "responsibilities": "Theme authoring UI, previews, editable theme documents, and import/export workflows. Shared theme parsing, rendering, and consumer APIs remain in their owning libraries (currently libinfiniui). Canonical icon sources remain in infini-icon-theme. Documentation scaffold only; no source modules or build yet.",
+      "released_version": null,
+      "declared_version": null,
+      "declared_version_source": null,
+      "dependency_source": null,
+      "dependencies": [],
+      "integrations": [],
+      "api_docs": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/framework.md"
+      ],
+      "protocols": [],
+      "build_status": "planned"
+    },
+    {
+      "id": "libinfinifx",
+      "kind": "library",
+      "status": "active",
+      "repository": "https://github.com/infiniforge/libinfinifx",
+      "purpose": "Reusable Android GLES image effects, simulations, and texture compositing.",
+      "responsibilities": "Owns a standalone GLES 3.0 graph/effect API, pooled RGBA8 render targets, versioned preset JSON, compositing, and per-node visual effect state. Built-ins include pass-through, CRT/LCD, album-art rotozoom, kaleidoscope, analytic water refraction, heat ripple, fire generation, and alpha/add blending. Host applications own input/output textures, EGL lifecycle, media clocks, audio analysis, file formats, display layout, and UI. Effects do not share mutable simulation fields. The Infinimedia host adapter is app-owned; the library has no application source dependency or published artifact.",
+      "released_version": null,
+      "declared_version": "0.1.0",
+      "declared_version_source": "build.gradle.kts",
+      "dependency_source": null,
+      "dependencies": [],
+      "integrations": [
+        "infinimedia"
+      ],
+      "api_docs": [
+        "README.md",
+        "docs/api.md",
+        "docs/architecture.md",
+        "docs/effects.md",
+        "docs/integration.md"
       ],
       "protocols": [],
       "build_status": "standalone-library"

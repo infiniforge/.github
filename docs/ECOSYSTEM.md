@@ -1,12 +1,12 @@
 # InfiniForge ecosystem
 
-This file is generated from the authoritative [ecosystem manifest](https://github.com/infiniforge/.github/blob/main/ecosystem.json) (inventory checked 2026-11-19). Do not edit this copy; changes are synchronized from that repository through reviewable pull requests.
+This file is generated from the authoritative [ecosystem manifest](https://github.com/infiniforge/.github/blob/main/ecosystem.json) (inventory checked 2026-12-01). Do not edit this copy; changes are synchronized from that repository through reviewable pull requests.
 
 InfiniForge is a set of independently buildable and released Android applications and reusable library repositories. Each app owns its application identity, UI, lifecycle, settings, user data, permissions, and standalone build. Libraries provide reusable APIs and do not make one application depend on another.
 
 ## Component inventory
 
-The inventory contains 10 applications (7 with standalone builds and 3 planned placeholders), 13 shared libraries, and 1 canonical asset repository.
+The inventory contains 11 applications (7 with standalone builds and 4 planned placeholders), 16 shared libraries, and 1 canonical asset repository.
 
 ### Applications
 
@@ -149,6 +149,20 @@ The inventory contains 10 applications (7 with standalone builds and 3 planned p
 **Optional/runtime integrations:** [infinifolder](https://github.com/infiniforge/infinifolder)
 
 **Public API and architecture documentation:** [APPLICATION.md](https://github.com/infiniforge/infinimesh/blob/main/docs/APPLICATION.md), [architecture.md](https://github.com/infiniforge/infinimesh/blob/main/docs/architecture.md)
+
+#### [infiniskin](https://github.com/infiniforge/infiniskin)
+
+**State:** planned placeholder · **Build:** no build yet · **Versions:** no published release verified; not versioned yet
+
+**Purpose:** Planned Android application for creating, editing, and previewing InfiniForge themes. Theme authoring UI, previews, editable theme documents, and import/export workflows. Shared theme parsing, rendering, and consumer APIs remain in their owning libraries (currently libinfiniui). Canonical icon sources remain in infini-icon-theme. Documentation scaffold only; no source modules or build yet.
+
+**Pinned source dependency closure:** None declared
+
+**Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
+
+**Optional/runtime integrations:** None recorded
+
+**Public API and architecture documentation:** [README.md](https://github.com/infiniforge/infiniskin/blob/main/README.md), [architecture.md](https://github.com/infiniforge/infiniskin/blob/main/docs/architecture.md), [framework.md](https://github.com/infiniforge/infiniskin/blob/main/docs/framework.md)
 
 ### Shared libraries
 
@@ -333,6 +347,48 @@ The inventory contains 10 applications (7 with standalone builds and 3 planned p
 **Optional/runtime integrations:** None recorded
 
 **Public API and architecture documentation:** [API.md](https://github.com/infiniforge/libinfinisynth/blob/main/docs/API.md), [THIRD_PARTY.md](https://github.com/infiniforge/libinfinisynth/blob/main/docs/THIRD_PARTY.md)
+
+#### [libinfinibrain](https://github.com/infiniforge/libinfinibrain)
+
+**State:** planned placeholder · **Build:** no build yet · **Versions:** no published release verified; not versioned yet
+
+**Purpose:** Reusable AI integration for InfiniForge applications. Provider-neutral AI requests, responses, capability reporting, cancellation, and adapters for explicitly configured AI backends. Speech recognition and speech synthesis belong in libinfinigab; application UI and workflows stay in the host app. Documentation scaffold only; no source modules or build yet.
+
+**Pinned source dependency closure:** None declared
+
+**Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
+
+**Optional/runtime integrations:** None recorded
+
+**Public API and architecture documentation:** [README.md](https://github.com/infiniforge/libinfinibrain/blob/main/README.md), [architecture.md](https://github.com/infiniforge/libinfinibrain/blob/main/docs/architecture.md), [framework.md](https://github.com/infiniforge/libinfinibrain/blob/main/docs/framework.md)
+
+#### [libinfinigab](https://github.com/infiniforge/libinfinigab)
+
+**State:** planned placeholder · **Build:** no build yet · **Versions:** no published release verified; not versioned yet
+
+**Purpose:** Reusable speech-to-text and text-to-speech integration for InfiniForge applications. Speech recognition/transcription and speech synthesis contracts, engine adapters, capability reporting, cancellation, and audio handoff. General AI provider integration belongs in libinfinibrain; app permissions, controls, and user-facing speech workflows stay in the host app. Documentation scaffold only; no source modules or build yet.
+
+**Pinned source dependency closure:** None declared
+
+**Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
+
+**Optional/runtime integrations:** None recorded
+
+**Public API and architecture documentation:** [README.md](https://github.com/infiniforge/libinfinigab/blob/main/README.md), [architecture.md](https://github.com/infiniforge/libinfinigab/blob/main/docs/architecture.md), [framework.md](https://github.com/infiniforge/libinfinigab/blob/main/docs/framework.md)
+
+#### [libinfinifx](https://github.com/infiniforge/libinfinifx)
+
+**State:** active · **Build:** standalone library build · **Versions:** no published release verified; build declares `0.1.0`
+
+**Purpose:** Reusable Android GLES image effects, simulations, and texture compositing. Owns a standalone GLES 3.0 graph/effect API, pooled RGBA8 render targets, versioned preset JSON, compositing, and per-node visual effect state. Built-ins include pass-through, CRT/LCD, album-art rotozoom, kaleidoscope, analytic water refraction, heat ripple, fire generation, and alpha/add blending. Host applications own input/output textures, EGL lifecycle, media clocks, audio analysis, file formats, display layout, and UI. Effects do not share mutable simulation fields. The Infinimedia host adapter is app-owned; the library has no application source dependency or published artifact.
+
+**Pinned source dependency closure:** None declared
+
+**Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
+
+**Optional/runtime integrations:** [infinimedia](https://github.com/infiniforge/infinimedia)
+
+**Public API and architecture documentation:** [README.md](https://github.com/infiniforge/libinfinifx/blob/main/README.md), [api.md](https://github.com/infiniforge/libinfinifx/blob/main/docs/api.md), [architecture.md](https://github.com/infiniforge/libinfinifx/blob/main/docs/architecture.md), [effects.md](https://github.com/infiniforge/libinfinifx/blob/main/docs/effects.md), [integration.md](https://github.com/infiniforge/libinfinifx/blob/main/docs/integration.md)
 
 ### Canonical assets
 

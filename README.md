@@ -8,3 +8,5 @@ This repository is the authoritative home for the cross-repository ecosystem man
 - [Synchronization workflow](.github/workflows/ecosystem-docs.yml): validates the manifest and opens reviewable pull requests when component copies are stale.
 
 `docs/ECOSYSTEM.md` in component repositories is generated. Update the manifest and regenerate it; do not edit component copies directly. Build dependency declarations and pins remain authoritative in each component's own Gradle/package metadata, dependency lock file, or submodule gitlink.
+
+[Component documentation coverage](docs/component-documentation.md) records file presence and license-file gaps without claiming an implementation audit.

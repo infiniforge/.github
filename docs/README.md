@@ -9,3 +9,5 @@
 - [../.github/workflows/ecosystem-docs.yml](../.github/workflows/ecosystem-docs.yml): validates and creates reviewable pull requests to update stale component copies.
 
 Regression checks: `python3 -m unittest discover -s tests`. Markdown validation stays within the owning repository and defers upstream submodule documentation to its own maintainers.
+
+- [Component documentation coverage](component-documentation.md): README, license-file, and framework/API entry-point existence checks for every component.
