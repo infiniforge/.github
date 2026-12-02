@@ -14,7 +14,7 @@ The inventory contains 11 applications (7 with standalone builds and 4 planned p
 
 **State:** active · **Build:** standalone app build · **Versions:** no published release verified; build declares `0.1.13`
 
-**Purpose:** Android file manager and advanced storage companion. Owns the complete file manager UI, browser views, breadcrumbs, directory navigation, gestures, menus and artwork. The existing FolderBrowserController is hosted by floating windows and cross-app embedded sessions; InfiniSelect is the public gateway. Composes libinfinicore, libinfinistore and libinfinivault for local/SAF, remote, archive and filesystem-image storage. Provides grant-aware Android document/selection integration, non-UI JSON listings and caller-scoped shortcut collections. Storage permissions and credentials remain in Folder. Companion apps retain ordinary selection fallback when embedding is unavailable.
+**Purpose:** Android file manager and advanced storage companion. Owns the complete file manager UI, browser views, breadcrumbs, directory navigation, gestures, menus and artwork. The existing FolderBrowserController is hosted by floating windows and cross-app embedded sessions; InfiniSelect is the public gateway. Composes libinfinicore, libinfinistore and libinfinivault for local/SAF, remote, archive and filesystem-image storage. Provides grant-aware Android document/selection integration, non-UI JSON listings and caller-scoped shortcut collections. Storage permissions and credentials remain in Folder. Companion apps use libinfiniselect for selection and library-owned SAF fallback when Folder is absent.
 
 **Pinned source dependency closure:** [libinfinemesh](https://github.com/infiniforge/libinfinemesh), [libinfinicanvas](https://github.com/infiniforge/libinfinicanvas), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfinimeta](https://github.com/infiniforge/libinfinimeta), [libinfiniscribe](https://github.com/infiniforge/libinfiniscribe), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinisound](https://github.com/infiniforge/libinfinisound), [libinfinistore](https://github.com/infiniforge/libinfinistore), [libinfinistream](https://github.com/infiniforge/libinfinistream), [libinfiniui](https://github.com/infiniforge/libinfiniui), [libinfinivault](https://github.com/infiniforge/libinfinivault), [libinfinivideo](https://github.com/infiniforge/libinfinivideo)
 
@@ -28,7 +28,7 @@ The inventory contains 11 applications (7 with standalone builds and 4 planned p
 
 **State:** active · **Build:** standalone app build · **Versions:** no published release verified; build declares `0.1.2`
 
-**Purpose:** Standalone Android audio, video, and image player. Owns playback UI and lifecycle, queues, playlists, player settings, casting, and media presentation. Reusable decoding and playback APIs belong to shared libraries. Local and SAF workflows remain available without Infinifolder.
+**Purpose:** Standalone Android audio, video, and image player. Owns playback UI and lifecycle, queues, playlists, player settings, casting, and media presentation. Reusable decoding and playback APIs belong to shared libraries. File workflows remain available without Infinifolder through libinfiniselect, which owns the SAF fallback.
 
 **Pinned source dependency closure:** [libinfinicanvas](https://github.com/infiniforge/libinfinicanvas), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniscribe](https://github.com/infiniforge/libinfiniscribe), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinisound](https://github.com/infiniforge/libinfinisound), [libinfinistream](https://github.com/infiniforge/libinfinistream), [libinfiniui](https://github.com/infiniforge/libinfiniui), [libinfinivideo](https://github.com/infiniforge/libinfinivideo)
 
@@ -42,7 +42,7 @@ The inventory contains 11 applications (7 with standalone builds and 4 planned p
 
 **State:** active · **Build:** standalone app build · **Versions:** no published release verified; build declares `0.1.1`
 
-**Purpose:** Standalone Android document viewer/editor and ebook reader; format coverage is incomplete. Owns document viewer and editing UI, navigation, and app state. Reusable document parsing and format backends belong to shared libraries. Local and SAF workflows remain available without Infinifolder.
+**Purpose:** Standalone Android document viewer/editor and ebook reader; format coverage is incomplete. Owns document viewer and editing UI, navigation, and app state. Reusable document parsing and format backends belong to shared libraries. File workflows remain available without Infinifolder through libinfiniselect, which owns the SAF fallback.
 
 **Pinned source dependency closure:** [libinfinicanvas](https://github.com/infiniforge/libinfinicanvas), [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniscribe](https://github.com/infiniforge/libinfiniscribe), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinisound](https://github.com/infiniforge/libinfinisound), [libinfinistream](https://github.com/infiniforge/libinfinistream), [libinfiniui](https://github.com/infiniforge/libinfiniui)
 
@@ -56,13 +56,13 @@ The inventory contains 11 applications (7 with standalone builds and 4 planned p
 
 **State:** active · **Build:** standalone app build · **Versions:** released `0.3.9`; build declares `0.3.9`; tag `v0.3.9`
 
-**Purpose:** Independent Android keyboard input method. Owns its IME service, keyboard UI, layouts, themes, settings, and user data. It shares InfiniForge branding only and does not use libinfiniselect or Infinifolder's storage backend.
+**Purpose:** Independent Android keyboard input method. Owns its IME service, keyboard UI, layouts, themes, settings, user data and app-owned DocumentsProvider. Uses libinfiniselect for file open/save, directory browsing and URI grants; Folder is optional, with SAF fallback owned exclusively by the library. The basic picker module preserves Android API 24 support.
 
-**Pinned source dependency closure:** None declared
+**Pinned source dependency closure:** [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [libinfinistream](https://github.com/infiniforge/libinfinistream)
 
-**Exact dependency pins:** Use the component's Gradle/package metadata; no ecosystem source lock is declared.
+**Exact dependency pins:** [dependencies.lock.json](https://github.com/infiniforge/infinikey-ime/blob/main/dependencies.lock.json)
 
-**Optional/runtime integrations:** None recorded
+**Optional/runtime integrations:** [infinifolder](https://github.com/infiniforge/infinifolder)
 
 **Public API and architecture documentation:** [ARCHITECTURE.md](https://github.com/infiniforge/infinikey-ime/blob/main/docs/ARCHITECTURE.md), [LAYOUT_DESCRIPTOR_SPEC.md](https://github.com/infiniforge/infinikey-ime/blob/main/docs/LAYOUT_DESCRIPTOR_SPEC.md), [THEMING_SPEC.md](https://github.com/infiniforge/infinikey-ime/blob/main/docs/THEMING_SPEC.md), [WYSIWYG_EDITOR_SPEC.md](https://github.com/infiniforge/infinikey-ime/blob/main/docs/WYSIWYG_EDITOR_SPEC.md)
 
@@ -224,11 +224,11 @@ The inventory contains 11 applications (7 with standalone builds and 4 planned p
 
 #### [libinfiniselect](https://github.com/infiniforge/libinfiniselect)
 
-**State:** active · **Build:** standalone library build · **Versions:** no published release verified; build declares `0.2.4`
+**State:** active · **Build:** standalone library build · **Versions:** no published release verified; build declares `0.2.6`
 
-**Purpose:** Reusable Android file open/save selection and resource-resolution client APIs. Owns optional InfiniFolder picker integration, Android SAF fallback, grant-aware results and authoritative/access URI resolution. EmbeddedFileBrowser is only a SurfaceControlViewHost gateway to the complete Folder-owned browser, with caller actions and configuration; it implements no file views, breadcrumbs or directory navigation. Provides interoperable .iflink serialization, scoped shortcut collection requests and non-UI paged JSON directory listing requests. Folder owns storage permissions and the entire browser. Optional preferredViewMode initializes LIST/ICON in floating and embedded hosts. Playlist generation migration to InfiniMedia is deferred.
+**Purpose:** Reusable Android file open/save selection and resource-resolution client APIs. Owns application-facing file open/save, directory selection, document access and URI grant handling. Prefers InfiniFolder whenever installed; Android SAF is a library-owned fallback only when Folder is absent. Installed-Folder failures surface retry/cancel instead of silently changing providers. The API-24 select-android module provides selection, Save As and unsaved-change dialogs; the optional API-26 select-storage module composes guarded replacement/recovery through libinfinicore. EmbeddedFileBrowser is a SurfaceControlViewHost gateway to the complete Folder-owned browser; it implements no file views, breadcrumbs or directory navigation. Also provides .iflink serialization, scoped shortcut collections and paged JSON directory listing requests. Folder owns advanced storage and the entire browser.
 
-**Pinned source dependency closure:** None declared
+**Pinned source dependency closure:** [libinfinicore](https://github.com/infiniforge/libinfinicore), [libinfinistream](https://github.com/infiniforge/libinfinistream)
 
 **Exact dependency pins:** [dependencies.lock.json](https://github.com/infiniforge/libinfiniselect/blob/main/dependencies.lock.json)
 
@@ -430,11 +430,11 @@ The protocol versions below describe the current codebase. `null` means no Infin
 **ID:** `android-saf` · **Protocol version:** `null` (platform-defined; no InfiniForge protocol version or negotiation is implemented) · **Implemented by:** [infinifolder](https://github.com/infiniforge/infinifolder), [infinikey-ime](https://github.com/infiniforge/infinikey-ime), [libinfiniselect](https://github.com/infiniforge/libinfiniselect), [infinimesh](https://github.com/infiniforge/infinimesh), [infiniwave](https://github.com/infiniforge/infiniwave)
 
 - **Resource identity:** A provider's document or tree content URI is opaque. Preserve the URI and Android grants; do not decode document IDs or assume they are filesystem paths.
-- **Request:** Clients use Android DocumentsContract/ContentResolver and ACTION_OPEN_DOCUMENT, ACTION_OPEN_DOCUMENT_TREE, or ACTION_CREATE_DOCUMENT. Requested read/write access is expressed through Android URI permission flags.
+- **Request:** Applications use libinfiniselect public APIs for open/save, directory selection, document access and URI grants. Only the library launches SAF client intents. App-owned DocumentsProvider implementations continue publishing the standard Android contract; Folder provider-root authorization also delegates to the library.
 - **Response:** The selected provider returns document/tree URIs and only the permissions it grants. Operations include root/document listing, metadata queries, document reads, and provider-supported writes.
 - **Errors:** Android provider and permission failures are surfaced through framework exceptions/results. Lack of a provider or denied grants must be handled by the caller.
 - **Compatibility:** This is the Android platform contract. Infinifolder exposes com.infinifolder.documents; Infinikey exposes its own provider for Infinikey-owned layout/theme data. Those providers do not share storage or private data.
-- **Fallback:** libinfiniselect uses Android SAF when the optional Infinifolder picker/provider cannot be used. Each application retains its own local/SAF workflow.
+- **Fallback:** libinfiniselect uses Android SAF only when the optional InfiniFolder app is absent. Installed-Folder failures remain explicit errors with retry/cancel.
 - **Negotiation:** No InfiniForge-specific version negotiation exists. Check provider availability and actual grants/capabilities at operation time.
 
 ### libinfiniselect open/save Activity contract
@@ -446,8 +446,8 @@ The protocol versions below describe the current codebase. `null` means no Infin
 - **Response:** Activity results include selected content URI(s), names/MIME/size, and authoritative reference(s) in separate fields. RESULT_SELECTED is 1, RESULT_CANCELLED is 0, and RESULT_FALLBACK is -1; grants are carried by Android flags/ClipData only for access URIs. Multi-item selection can return a generated JSPF document and per-item references.
 - **Errors:** Cancellation is distinct from fallback. Fallback results may include EXTRA_FALLBACK_TO_SOURCES and EXTRA_FAILURE_MESSAGE. Source resolution APIs return null when callers choose nullable methods, or throw SourceResolutionException with provider details from strict methods.
 - **Compatibility:** The constants and request/result model live in libinfiniselect's FileSelectionContract. No explicit protocol version or range is present. Exact library revisions in consumers' source locks do not by themselves determine runtime interoperability.
-- **Fallback:** When the optional Infinifolder selector is absent/unavailable, the library offers Android SAF and app-local source choices. Save requests fall back to ACTION_CREATE_DOCUMENT.
-- **Negotiation:** None. Consumers should check provider/app availability, preserve URI grants, and retain local/SAF handling.
+- **Fallback:** Only when the optional InfiniFolder selector is absent, libinfiniselect offers Android SAF. Save As uses its ACTION_CREATE_DOCUMENT fallback internally. Applications do not launch fallback intents themselves.
+- **Negotiation:** None. Consumers use the library for availability checks, URI grant handling and fallback routing.
 
 ### Infinifolder resource-resolution ContentProvider calls
 
