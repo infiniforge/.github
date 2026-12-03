@@ -10,9 +10,9 @@
       "status": "active",
       "repository": "https://github.com/infiniforge/infinifolder",
       "purpose": "Android file manager and advanced storage companion.",
-      "responsibilities": "Owns the complete file manager UI, browser views, breadcrumbs, directory navigation, gestures, menus and artwork. The existing FolderBrowserController is hosted by floating windows and cross-app embedded sessions; InfiniSelect is the public gateway. Composes libinfinicore, libinfinistore and libinfinivault for local/SAF, remote, archive and filesystem-image storage. Provides grant-aware Android document/selection integration, non-UI JSON listings and caller-scoped shortcut collections. Storage permissions and credentials remain in Folder. Companion apps use libinfiniselect for selection and library-owned SAF fallback when Folder is absent.",
+      "responsibilities": "Owns the complete file manager UI, browser views, breadcrumbs, directory navigation, gestures, menus and artwork. The existing FolderBrowserController is hosted by floating windows and cross-app embedded sessions; InfiniSelect is the public gateway. Composes libinfinicore, libinfinistore and libinfinivault for local/SAF, remote, archive and filesystem-image storage. Provides grant-aware Android document/selection integration, non-UI JSON listings and caller-scoped shortcut collections. Storage permissions and credentials remain in Folder. Companion apps use libinfiniselect for selection and library-owned SAF fallback when Folder is absent. Archive navigation validates recognized archive filenames through the real parser even when compression signatures are unavailable. Pinned Vault fixes native archive initialization and optional 7z timestamps; RAR/Zstandard Android instrumentation execution remains pending.",
       "released_version": null,
-      "declared_version": "0.1.13",
+      "declared_version": "0.1.14",
       "declared_version_source": "app/build.gradle.kts",
       "dependency_source": "dependencies.lock.json",
       "dependencies": [
