@@ -11,3 +11,5 @@
 Regression checks: `python3 -m unittest discover -s tests`. Markdown validation stays within the owning repository and defers upstream submodule documentation to its own maintainers.
 
 - [Component documentation coverage](component-documentation.md): README, license-file, and framework/API entry-point existence checks for every component.
+
+- [Shared debug actions](debug-actions.md): required library integration for apps and future agents.

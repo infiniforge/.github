@@ -1,13 +1,14 @@
 # Component documentation coverage
 
-Checked on 2026-12-01 using component checkout file listings, with GitHub main
+Baseline checked on 2026-12-01 using component checkout file listings, with GitHub main
 root/directory listings to distinguish missing files from older local pins.
+InfiniStep and libinfinibug were added and their files checked on 2026-12-03.
 This is an existence check only: it does not audit documentation accuracy,
 implementation, license sufficiency, release status, builds, or runtime behavior.
 Framework entry points may be a dedicated guide or the project README. Links
 point to main; additions on other branches must be merged before appearing there.
 
-All 11 applications and 16 libraries in the central inventory have a README and
+All 12 applications and 17 libraries in the central inventory have a README and
 a framework/API documentation entry point. Declared API documentation files were
 found in the checked component copies or published directory listings. The
 canonical asset repository is included for completeness.
@@ -41,6 +42,9 @@ canonical asset repository is included for completeness.
 | [libinfinibrain](https://github.com/infiniforge/libinfinibrain) | library | [README.md](https://github.com/infiniforge/libinfinibrain/blob/main/README.md) | [LICENSE.md](https://github.com/infiniforge/libinfinibrain/blob/main/LICENSE.md) | [docs/framework.md](https://github.com/infiniforge/libinfinibrain/blob/main/docs/framework.md) | Present |
 | [libinfinigab](https://github.com/infiniforge/libinfinigab) | library | [README.md](https://github.com/infiniforge/libinfinigab/blob/main/README.md) | [LICENSE.md](https://github.com/infiniforge/libinfinigab/blob/main/LICENSE.md) | [docs/framework.md](https://github.com/infiniforge/libinfinigab/blob/main/docs/framework.md) | Present |
 | [infiniskin](https://github.com/infiniforge/infiniskin) | application | [README.md](https://github.com/infiniforge/infiniskin/blob/main/README.md) | [LICENSE.md](https://github.com/infiniforge/infiniskin/blob/main/LICENSE.md) | [docs/framework.md](https://github.com/infiniforge/infiniskin/blob/main/docs/framework.md) | Present |
+| [libinfinibug](https://github.com/infiniforge/libinfinibug) | library | [README.md](https://github.com/infiniforge/libinfinibug/blob/main/README.md) | [LICENSE.md](https://github.com/infiniforge/libinfinibug/blob/main/LICENSE.md) | [docs/integration.md](https://github.com/infiniforge/libinfinibug/blob/main/docs/integration.md) | Present |
+| [infinistep](https://github.com/infiniforge/infinistep) | application | [README.md](https://github.com/infiniforge/infinistep/blob/main/README.md) | [LICENSE.md](https://github.com/infiniforge/infinistep/blob/main/LICENSE.md) | [docs/framework.md](https://github.com/infiniforge/infinistep/blob/main/docs/framework.md) | Present |
+
 | [libinfinifx](https://github.com/infiniforge/libinfinifx) | library | [README.md](https://github.com/infiniforge/libinfinifx/blob/main/README.md) | [LICENSE](https://github.com/infiniforge/libinfinifx/blob/main/LICENSE) | [docs/architecture.md](https://github.com/infiniforge/libinfinifx/blob/main/docs/architecture.md) | Present |
 
 ## Recorded license-file gaps

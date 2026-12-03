@@ -12,11 +12,12 @@
       "purpose": "Android file manager and advanced storage companion.",
       "responsibilities": "Owns the complete file manager UI, browser views, breadcrumbs, directory navigation, gestures, menus and artwork. The existing FolderBrowserController is hosted by floating windows and cross-app embedded sessions; InfiniSelect is the public gateway. Composes libinfinicore, libinfinistore and libinfinivault for local/SAF, remote, archive and filesystem-image storage. Provides grant-aware Android document/selection integration, non-UI JSON listings and caller-scoped shortcut collections. Storage permissions and credentials remain in Folder. Companion apps use libinfiniselect for selection and library-owned SAF fallback when Folder is absent. Archive navigation validates recognized archive filenames through the real parser even when compression signatures are unavailable. Pinned Vault fixes native archive initialization and optional 7z timestamps; RAR/Zstandard Android instrumentation execution remains pending. The existing directory relay accepts selected archive file URIs directly and preserves link/read-error metadata for non-UI clients.",
       "released_version": null,
-      "declared_version": "0.1.15",
+      "declared_version": "0.1.16",
       "declared_version_source": "app/build.gradle.kts",
       "dependency_source": "dependencies.lock.json",
       "dependencies": [
         "libinfinemesh",
+        "libinfinibug",
         "libinfinicanvas",
         "libinfinicore",
         "libinfinimeta",
@@ -58,8 +59,10 @@
       "declared_version_source": "build.gradle.kts",
       "dependency_source": "dependencies.lock.json",
       "dependencies": [
+        "libinfinibug",
         "libinfinicanvas",
         "libinfinicore",
+        "libinfinifx",
         "libinfiniscribe",
         "libinfiniselect",
         "libinfinisound",
@@ -97,6 +100,7 @@
       "declared_version_source": "build.gradle.kts",
       "dependency_source": "dependencies.lock.json",
       "dependencies": [
+        "libinfinibug",
         "libinfinicanvas",
         "libinfinicore",
         "libinfiniscribe",
@@ -136,6 +140,7 @@
       "declared_version_source": "app/build.gradle.kts",
       "dependency_source": "dependencies.lock.json",
       "dependencies": [
+        "libinfinibug",
         "libinfinicore",
         "libinfiniselect",
         "libinfinistream"
@@ -158,19 +163,29 @@
     {
       "id": "infinicanvas",
       "kind": "application",
-      "status": "planned",
+      "status": "active",
       "repository": "https://github.com/infiniforge/infinicanvas",
-      "purpose": "Planned Android image editor.",
-      "responsibilities": "Placeholder only; no application source or standalone build is present. Future editing workflows and app-owned state belong here.",
+      "purpose": "Standalone Android image editor.",
+      "responsibilities": "Owns image editing UI, selections, crop/scale, layers, indexed palettes, animation projects, undo/recovery and format-aware saving through pinned Canvas and InfiniSelect APIs. Format fidelity and device checks remain documented in the application; this inventory does not establish complete format coverage.",
       "released_version": null,
-      "declared_version": null,
-      "declared_version_source": null,
-      "dependency_source": null,
-      "dependencies": [],
+      "declared_version": "0.7.0",
+      "declared_version_source": "build.gradle.kts",
+      "dependency_source": "dependencies.lock.json",
+      "dependencies": [
+        "libinfinibug",
+        "libinfinicanvas",
+        "libinfinicore",
+        "libinfiniselect",
+        "libinfinistream"
+      ],
       "integrations": [],
-      "api_docs": [],
+      "api_docs": [
+        "docs/APPLICATION.md",
+        "docs/architecture.md",
+        "docs/validation.md"
+      ],
       "protocols": [],
-      "build_status": "planned"
+      "build_status": "standalone"
     },
     {
       "id": "infiniwave",
@@ -184,6 +199,8 @@
       "declared_version_source": "build.gradle.kts",
       "dependency_source": "dependencies.lock.json",
       "dependencies": [
+        "libinfinibug",
+        "libinfinicore",
         "libinfiniselect",
         "libinfinisound",
         "libinfinistream",
@@ -228,19 +245,29 @@
     {
       "id": "infinilaunch",
       "kind": "application",
-      "status": "planned",
+      "status": "active",
       "repository": "https://github.com/infiniforge/infinilaunch",
-      "purpose": "Planned Android application launcher.",
-      "responsibilities": "Placeholder only; no application source or standalone build is present. Future package discovery and launch functions belong here and must use public Android APIs.",
+      "purpose": "Android Home application with shared Programs directories and workspaces.",
+      "responsibilities": "Owns the Home entry point, workspace/widget layout and launch interactions. Uses InfiniFolder public provider contracts through InfiniSelect for Programs and dock directories; app and library builds remain independent. Wallpaper authoring and other unimplemented features remain planned as documented locally.",
       "released_version": null,
-      "declared_version": null,
-      "declared_version_source": null,
-      "dependency_source": null,
-      "dependencies": [],
+      "declared_version": "0.1.0",
+      "declared_version_source": "app/build.gradle.kts",
+      "dependency_source": "dependencies.lock.json",
+      "dependencies": [
+        "libinfinibug",
+        "libinfinicore",
+        "libinfiniselect",
+        "libinfinistream"
+      ],
       "integrations": [],
-      "api_docs": [],
+      "api_docs": [
+        "docs/APPLICATION.md",
+        "docs/architecture.md",
+        "docs/programs.md",
+        "docs/home.md"
+      ],
       "protocols": [],
-      "build_status": "planned"
+      "build_status": "standalone"
     },
     {
       "id": "infiniplay",
@@ -250,10 +277,11 @@
       "purpose": "Standalone Android emulator frontend running Libretro cores inside the application.",
       "responsibilities": "Owns the game library, controller layouts and USB input, session lifecycle, source imports, firmware launch gates and per-game saves. Compiled core bundle covers selected systems through the SNES era including Sega add-ons and Neo Geo, plus GBA, Neo Geo Pocket/Color, WonderSwan/Color and bundled N64/PlayStation/PSP/DS/3DS profiles. PSP core data ships with the app; 3DS requires decrypted content and GLES 3.2. gpSP and melonDS remain import-only alternatives. Emulation remains in independently pinned third-party cores. Main UI embeds InfiniSelect with Recents/Favorites/Open, hamburger setup, automatic system dispatch and immediate View/Share launch. Shared .iflink collections live under internal storage/infini/play; native working copies and saves stay private. Declares no broad storage permissions: listings and shared collection writes go through the InfiniSelect/Folder relay; absent Folder, local app-private link collections and normal Android file selection remain available. Stereo-capable Virtual Boy, Master System and NES sessions use libinfinifx for a flat-default output-mode slider, anaglyph/parallel/cross-eye/Cardboard conversion and tilt viewing; app-owned generated source adapters expose shutter signals. Per-game touch light-gun selection supports Master System Light Phaser, NES Zapper, Genesis Menacer/Justifier and SNES Super Scope/Justifier with tap/drag aiming and core cursors. Auto is the default for unset per-game selections, reusing bundled core ROM detection plus known SNES identifiers; unknown games use controllers and explicit overrides remain authoritative. Manual gun support and the Auto workflow are user-confirmed; individual game/region coverage is not exhaustive. Version 0.5.0 bundles 25 source-built cores, adding Jaguar cartridges (Virtual Jaguar), 3DO (Opera with open-source opera-boot), Saturn (Beetle Saturn; user-selected region BIOS files) and CHIP-8/Super-CHIP/XO-CHIP profiles (JAXE). New profiles remain awaiting real-game/device validation; further CHIP dialects are roadmap entries. Master System exposes per-game Yamaha YM2413 FM Auto/On/Off options through the bundled core, applied at next launch; generated FM-tone synthesis tests pass, with game/device audio acceptance pending. Imports the first playable archive member in stable filename order with CUE/M3U companions through InfiniSelect directory/entry APIs, normalizes supported single-session Nero NRG CDs to BIN/CUE, and retains encoded CD tracks for native WAV/Vorbis playback or Sound-owned positional PCM views. Folder owns archive cataloging/decompression behind InfiniSelect; Play opens only selected entries. InfiniSelect-negotiated seekable sources feed positional NRG readers; source media remains read-only and local emulator paths remain private. Debug sharing is available during loading, after errors and from the library/pause menu; bounded reports include disc layouts, firmware hashes, source-access progress, memory/disk data and persistent core messages. Saturn/PCE CD disable full-disc RAM caching, and private short aliases adapt legacy core path limits. Play bounds active streamed-audio decoders; no complete PCM transcode occurs during import. A shared data-first CD queue covers Sega CD, PCE CD, Saturn, PlayStation and 3DO: accurate layouts precede launch, pending audio emits explicit temporary silence with a track notice, and a generic theme-ready activity indicator reports reads/materialization. Relative cached aliases and bounded in-place repair preserve relocated media and saves.",
       "released_version": null,
-      "declared_version": "0.5.6",
+      "declared_version": "0.5.7",
       "declared_version_source": "build.gradle.kts",
       "dependency_source": "dependencies.lock.json",
       "dependencies": [
+        "libinfinibug",
         "libinfinicore",
         "libinfinifx",
         "libinfiniselect",
@@ -488,6 +516,7 @@
       "declared_version_source": "build.gradle.kts",
       "dependency_source": "dependencies.lock.json",
       "dependencies": [
+        "libinfinibug",
         "libinfinicanvas",
         "libinfinicore",
         "libinfiniscribe",
@@ -584,6 +613,8 @@
       "dependency_source": "dependencies.lock.json",
       "dependencies": [
         "libinfinemesh",
+        "libinfinibug",
+        "libinfinicore",
         "libinfiniselect",
         "libinfinistream"
       ],
@@ -730,6 +761,53 @@
       ],
       "protocols": [],
       "build_status": "standalone-library"
+    },
+    {
+      "id": "libinfinibug",
+      "kind": "library",
+      "status": "active",
+      "repository": "https://github.com/infiniforge/libinfinibug",
+      "purpose": "Shared debug screenshot, diagnostic log and directory export actions.",
+      "responsibilities": "Owns debug-only buttons, long-press directory selection, report notes, attachment choices, own-window capture, bounded diagnostics, directory export and ZIP sharing. Uses libinfiniselect for storage. No GitHub authorization or automatic submission. Applications supply domain-specific diagnostic sources. Release builds retain a no-op API.",
+      "released_version": null,
+      "declared_version": "0.1.0",
+      "declared_version_source": "build.gradle.kts",
+      "dependency_source": "dependencies.lock.json",
+      "dependencies": [
+        "libinfiniselect",
+        "libinfinicore",
+        "libinfinistream"
+      ],
+      "integrations": [],
+      "api_docs": [
+        "README.md",
+        "docs/integration.md",
+        "docs/architecture.md",
+        "docs/validation.md"
+      ],
+      "protocols": [],
+      "build_status": "standalone-library"
+    },
+    {
+      "id": "infinistep",
+      "kind": "application",
+      "status": "planned",
+      "repository": "https://github.com/infiniforge/infinistep",
+      "purpose": "Gesture-invoked accessory interface with launchers and dock apps.",
+      "responsibilities": "Planned Window Maker / NeXTSTEP style interface shown while other applications run. Owns accessory interface and lifecycle; InfiniLaunch retains the Home role. Documentation scaffold only; gesture, window mechanism, permissions, dock capabilities and build remain undecided.",
+      "released_version": null,
+      "declared_version": null,
+      "declared_version_source": null,
+      "dependency_source": null,
+      "dependencies": [],
+      "integrations": [],
+      "api_docs": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/framework.md"
+      ],
+      "protocols": [],
+      "build_status": "planned"
     }
   ],
   "protocols": [
