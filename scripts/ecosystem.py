@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import html
 import re
 import subprocess
 import sys
@@ -61,6 +63,9 @@ def validate_manifest(data: dict) -> list[str]:
         expected = f"https://github.com/{data.get('organization')}/{cid}"
         if repository != expected:
             errors.append(f"{cid}: repository must be {expected}")
+        for alias in component.get("repository_aliases",[]):
+            if not re.fullmatch(r"https://github.com/[A-Za-z0-9_.-]+/"+re.escape(cid),alias):
+                errors.append(f"{cid}: invalid historical repository alias {alias}")
         if not component.get("purpose") or not component.get("responsibilities"):
             errors.append(f"{cid}: purpose and responsibilities are required")
         for key in ("released_version", "declared_version"):
@@ -181,6 +186,8 @@ def render(data: dict) -> str:
         "",
         f"This file is generated from the authoritative [ecosystem manifest](https://github.com/infiniforge/.github/blob/main/ecosystem.json) (inventory checked {data['audited_on']}). Do not edit this copy; changes are synchronized from that repository through reviewable pull requests.",
         "",
+        "This is a suite-wide inventory snapshot. Each checkout’s build metadata, dependency pins and revision-specific API guides govern its available features; an older pinned library does not gain newer APIs from this reference.",
+        "",
         "InfiniForge is a set of independently buildable and released Android applications and reusable library repositories. Each app owns its application identity, UI, lifecycle, settings, user data, permissions, and standalone build. Libraries provide reusable APIs and do not make one application depend on another.",
         "",
         "## Component inventory",
@@ -281,10 +288,42 @@ def render(data: dict) -> str:
     ]
     return "\n".join(lines)
 
+def prose(text: str) -> str:
+    """Remove code fences before checking documentation links and headings."""
+    lines=[]; fence=None
+    for line in text.splitlines():
+        marker=re.match(r"^\s{0,3}(`{3,}|~{3,})",line)
+        if marker:
+            token=marker.group(1)
+            if fence is None: fence=token
+            elif token[0]==fence[0] and len(token)>=len(fence): fence=None
+            lines.append("");continue
+        lines.append(line if fence is None else "")
+    return "\n".join(lines)
+
+
+def heading_anchors(text: str) -> set[str]:
+    body=prose(text); anchors=set(); counts={}; lines=body.splitlines()
+    for i,line in enumerate(lines):
+        match=re.match(r"^ {0,3}#{1,6}\s+(.+?)(?:\s+#+)?\s*$",line)
+        title=match.group(1) if match else None
+        if title is None and i+1<len(lines) and re.fullmatch(r" {0,3}(?:=+|-+)\s*",lines[i+1]) and line.strip(): title=line.strip()
+        if title is None: continue
+        title=re.sub(r"!?\[([^]]*)\]\([^)]*\)",r"\1",title)
+        title=html.unescape(re.sub(r"<[^>]*>","",title)).lower()
+        slug=re.sub(r"[^\w\- ]","",title).replace(" ","-")
+        n=counts.get(slug,0);candidate=slug if n==0 else f"{slug}-{n}"
+        while candidate in anchors:
+            n+=1;candidate=f"{slug}-{n}"
+        counts[slug]=n+1;anchors.add(candidate)
+    anchors.update(re.findall(r'(?i)\b(?:id|name)=["\']([^"\']+)["\']',body))
+    return anchors
+
+
 def check_markdown_links(repo_root: Path) -> list[str]:
     root = repo_root.resolve()
     errors: list[str] = []
-    excluded = {".git", ".gradle", "build", "node_modules", ".idea"}
+    excluded = {".git", ".gradle", "build", "dependencies", "node_modules", ".idea"}
     gitlinks: list[Path] = []
     try:
         indexed = subprocess.run(
@@ -299,7 +338,14 @@ def check_markdown_links(repo_root: Path) -> list[str]:
                 gitlinks.append(Path(path.decode("utf-8", errors="replace")))
     except OSError:
         pass
-    for md in root.rglob("*.md"):
+    markdown=[]
+    for directory, dirs, files in os.walk(root):
+        base=Path(directory)
+        dirs[:]=[name for name in dirs if name not in excluded and
+                 not any(base/name == root/link for link in gitlinks)]
+        markdown.extend(base/name for name in files if name.lower().endswith(".md"))
+    anchor_cache: dict[Path,set[str]]={}
+    for md in sorted(markdown):
         relative = md.relative_to(root)
         if excluded.intersection(relative.parts):
             continue
@@ -311,16 +357,21 @@ def check_markdown_links(repo_root: Path) -> list[str]:
         except OSError as exc:
             errors.append(f"{md}: cannot read: {exc}")
             continue
-        for match in MARKDOWN_LINK.finditer(text):
-            target = match.group(1).strip("<>")
+        body=prose(text)
+        body=re.sub(r"(`+)(?!`)(.+?)(?<!`)\1(?!`)","",body)
+        targets=[match.group(1).strip("<>") for match in MARKDOWN_LINK.finditer(body)]
+        targets.extend(re.findall(r'^ {0,3}\[[^]]+\]:\s*(<[^>]+>|\S+)',body,re.M))
+        targets.extend(re.findall(r'(?i)<(?:img|a)\b[^>]*\b(?:src|href)=["\']([^"\']+)["\']',body))
+        for target in targets:
+            target=target.strip("<>")
             parsed = urllib.parse.urlsplit(target)
             if parsed.scheme or target.startswith("//"):
                 continue
             local = urllib.parse.unquote(parsed.path)
-            if not local:
+            if not local and not parsed.fragment:
                 continue
             candidate = (root / local.lstrip("/")) if local.startswith("/") else (md.parent / local)
-            candidate = candidate.resolve()
+            candidate = (candidate if local else md).resolve()
             try:
                 candidate.relative_to(root)
             except ValueError:
@@ -335,6 +386,13 @@ def check_markdown_links(repo_root: Path) -> list[str]:
                 )
                 if not deferred_to_submodule:
                     errors.append(f"{md.relative_to(root)}: missing link target: {target}")
+            elif parsed.fragment and candidate.suffix.lower()==".md" and not any(
+                candidate == root/link or root/link in candidate.parents for link in gitlinks
+            ):
+                if candidate not in anchor_cache:
+                    anchor_cache[candidate]=heading_anchors(candidate.read_text(encoding="utf-8",errors="replace"))
+                if urllib.parse.unquote(parsed.fragment) not in anchor_cache[candidate]:
+                    errors.append(f"{md.relative_to(root)}: missing heading anchor: {target}")
     return errors
 
 
@@ -382,7 +440,9 @@ def validate_checkout(data: dict, component_id: str, repo_root: Path, check_link
                         errors.append(f"{component_id}: lock contains unknown component {name}")
                     if not re.fullmatch(r"[0-9a-f]{40}", str(entry.get("commit", ""))):
                         errors.append(f"{component_id}: invalid pinned commit for {name} in {dep_source}")
-                    if entry.get("url") != components.get(name, {}).get("repository", "") + ".git":
+                    owner=components.get(name,{})
+                    accepted={url+".git" for url in [owner.get("repository", ""),*owner.get("repository_aliases",[])]}
+                    if entry.get("url") not in accepted:
                         errors.append(f"{component_id}: repository URL mismatch for {name} in {dep_source}")
             except (OSError, json.JSONDecodeError, AttributeError) as exc:
                 errors.append(f"{component_id}: invalid dependency lock {dep_source}: {exc}")

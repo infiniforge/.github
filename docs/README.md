@@ -13,3 +13,6 @@ Regression checks: `python3 -m unittest discover -s tests`. Markdown validation 
 - [Component documentation coverage](component-documentation.md): README, license-file, and framework/API entry-point existence checks for every component.
 
 - [Shared debug actions](debug-actions.md): required library integration for apps and future agents.
+
+- [Application development](app-development.md): public suite boundaries, storage/save integration and shared debug actions.
+- [Documentation audit](documentation-audit.md): inspected scope, corrections, checks and remaining declarations.

@@ -21,3 +21,21 @@ python3 scripts/ecosystem.py check-links --root /path/to/repository
 ```
 
 `validate-repo` verifies local API-document paths, the declared component version against build metadata, and the manifest dependency IDs against the component's source lock. `--links` checks local Markdown link targets. Links into an uninitialized Git submodule are deferred because the owning component is validated separately in the same synchronization run. External links are not fetched over the network; repository references in the manifest are checked against the organization naming convention.
+
+## Documentation audits
+
+The link checker validates local paths, Markdown heading anchors, reference links
+and HTML image/link targets. It skips code examples and prunes upstream gitlinks;
+external sites and their anchors are not fetched. A missing heading fails even
+when the linked Markdown file exists. Component `repository_aliases` explicitly
+record historical source-repository URLs found in pinned locks; they do not
+change a lock or relax commit checks.
+
+Use `python3 scripts/audit_workspace_docs.py --workspace /path/to/infiniforge`
+for a source/manifest/link inventory of locally available component checkouts.
+Pass `--render` to regenerate their shared ecosystem maps through the central
+generator. Generated inventory copies are refreshed across discovered checkouts;
+revision-specific API guides and source dependency pins are not upgraded.
+Use `--output build/documentation-audit/result.json` to retain machine-readable
+evidence. This audit is optional maintenance tooling, not an application build
+prerequisite.
